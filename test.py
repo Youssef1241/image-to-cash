@@ -1,21 +1,30 @@
 from pywinauto.application import Application
-app = Application(backend="uia").start("notepad.exe").connect(title_re="Untitled", timeout=10)
-# app.UntitledNotepad.type_keys("%FX")
-# app.Untitled.print_control_identifiers()
-# new_tab = app.Untitled.child_window(title="Add New Tab", auto_id="AddButton", control_type="Button").wrapper_object()
-# new_tab.click()
-text_box = app.Untitled.child_window(control_type="Document")
-file = app.Untitled. child_window(title="File", auto_id="File", control_type="MenuItem").wrapper_object()
-# save_as_dialog = app.Untitled.child_window(title="Save As", auto_id="SaveAs", control_type="SaveAs").wrapper_object()
-text = "Hello, World!"
-text_box.type_keys(text, with_spaces=True)
-file.click_input()
-save_as = app.HelloWorld. child_window(title="Save as", control_type="MenuItem").wrapper_object()
-save_as.click_input()
-app.HelloWorld.child_window(title="Save", auto_id="1", control_type="Button").click_input()
-# app.HelloWorld.print_control_identifiers()
-# app.Untitled.print_control_identifiers()
+from time import sleep
 
-# save_as.click()
-# save_as_dialog.child_window(title="Save As", auto_id="SaveAs", control_type="SaveAs").wrapper_object()
-# save_as_dialog.child_window(title="Save As", auto_id="SaveAs", control_type="SaveAs").wrapper_object()
+# Launch the app
+app_start = Application(backend="uia").start(r"C:\Program Files\Fakturama2\Fakturama.exe")
+print("Waiting for app to start...")
+sleep(10)
+print("Finished waiting for app to start")
+app = app_start.connect(title_re=r".*Fakturama.*", timeout=10)
+main_window = app.window(title_re=r".*Fakturama.*")
+main_window.print_control_identifiers()
+# app.Fakturama.print_control_identifiers()
+# OR connect to an already-running instance
+# app = Application(backend="uia").connect(title="Fakturama")
+
+# Get the main window
+# win = app.window(title_re="Fakturama")
+# win = app.top_window()
+
+# # Print the whole control tree (super useful for exploring)
+# win.print_control_identifiers()
+
+# # Find and interact with a specific control
+# win.child_window(title="Save", control_type="Button").click()
+
+# text_box = win.child_window(auto_id="username", control_type="Edit")
+# text_box.set_text("hello")
+
+# # Read a value back
+# value = text_box.get_value()

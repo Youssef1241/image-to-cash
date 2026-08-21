@@ -1,0 +1,8 @@
+.env
+*.ipynb
+*.pkl
+images
+invoices
+__pycache__
+*.pyc
+test_notepad.py
