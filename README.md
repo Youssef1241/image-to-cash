@@ -6,11 +6,11 @@ Fakturama Image-to-Data Extraction
 This project is a workflow for extracting data from invoice images. Starting by extracting the structured data from the unstructured invoice image using Gemini LLM. Then, navigating the Fakturama Windows application to enter the data into the program using the `pywinauto` python module that uses the Microsoft UIA Framework. 
 
 ## Features
-- Creates New Order
-- Searches Addresses for Matching Order Address
-- Creates New Debtor
-- Searches Payment Methods for Matching Payment Method
-- Creates New Payment Method
+- Create New Order
+- Search Addresses for Matching Order Address
+- Create New Debtor
+- Search Payment Methods for Matching Payment Method
+- Create New Payment Method
 
 ## Project Structure
 The project is structured as follows:
@@ -66,8 +66,8 @@ I reopened the same debtor by saving their `Customer ID` and then searching for 
 ### Written Question: "If you had 3 more hours, what would you do for this task?"
 If I had three more hours, I would proceed with item #3, adding products. While filling the forms is trivial, it seems the most challenging parts are the ones involving tables, since they are not exposed to the UIA tree so I will discuss those in more detail.
 
-Since the product search window does not expose the data inside it to the UIA tree, so I would:
-- Maximize the window and crop only the top left of it to remove unnecessary parts of the window to ensure the data is clearest for OCR. This does not crop out any of the data since we are searching for a single product (using SKU) so we only need the first row of the table.
+Since the product search window does not expose the data inside it to the UIA tree, I would:
+- Maximize the window, and crop only the top left of it to remove unnecessary parts of the window to ensure the data is clearest for OCR. This does not crop out any of the data since we are searching for a single product (using SKU) so we only need the first row of the table.
 - If 1 row is found, use the OCR from the screenshot (an uncropped version) to calculate the bounding box of the SKU or another field value we are sure to be in the row and use that to click on the product row and click "OK".
 
 For VAT selection, we will probably encounter the same issue since it is in a table. The solution here is to enter the search query in the field, then focus on the table pane, and copy the highlighted table info.
