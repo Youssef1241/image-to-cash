@@ -38,6 +38,7 @@ TESSERACT_PATH=path_to_tesseract_exe # tesseract.exe installer url: https://gith
 FAKTURAMA_PATH=path_to_fakturama_exe # add the path to the Fakturama.exe file
 ```
 
+There must be an `invoices` directory in the root directory of the project, containing the invoices to be processed. (this is already included in the repository)
 
 To run the project, you can use the following command:
 

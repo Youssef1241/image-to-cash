@@ -6,6 +6,7 @@ from utils import convert_date_format, check_addresses
 from dotenv import load_dotenv
 load_dotenv()
 USE_CACHE = os.getenv("USE_CACHE")
+os.makedirs("screenshots", exist_ok=True)
 screenshot_path = "screenshots/select_address.png"
 if not USE_CACHE:
     invoices_dir = "invoices"
@@ -31,5 +32,3 @@ for file in files_data:
     if error:
         print("Error in address handling, flagged for manual review")
         continue
-    # for invoice in file['line_items']:
-
