@@ -6,3 +6,7 @@ invoices
 __pycache__
 *.pyc
 test_notepad.py
+trees
+screenshots
+manual_review.jsonl
+pwdcmd
