@@ -3,9 +3,13 @@ from pywinauto.application import Application
 import pyautogui
 from utils import get_top_left_quarter, get_word_coords, use_tesseract_ocr
 from check_with_llm.llm_matching import match_with_llm
+from dotenv import load_dotenv
+load_dotenv()
+import os
 
+FAKTURAMA_PATH = os.getenv("FAKTURAMA_PATH")
 def open_order(date, cust_ref):
-    app_start = Application(backend="uia").start(r"C:\Program Files\Fakturama2\Fakturama.exe")
+    app_start = Application(backend="uia").start(FAKTURAMA_PATH)
     app = app_start.connect(title_re=r".*Fakturama.*", timeout=20)
     main_window = app.window(title_re=r".*Fakturama.*")
 

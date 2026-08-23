@@ -35,7 +35,6 @@
     "gross_total": 678.3,
     "payment": {
         "payment_method": "Bank Transfer",
-        "payment_method_description": "",
         "paid_status": true,
         "payment_date": "2026-07-18"
     },

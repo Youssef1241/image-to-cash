@@ -28,5 +28,4 @@ def match_with_llm(text):
         print("Loaded from cache")
     else:
         response = structured_model.invoke(messages)
-        pickle.dump(response, open("cached_table_response.pkl", "wb"))
     return response

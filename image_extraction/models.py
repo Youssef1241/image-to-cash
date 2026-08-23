@@ -32,7 +32,6 @@ class Customer(BaseModel):
 
 class Payment(BaseModel):
     payment_method: str
-    payment_method_description: str
     paid_status: bool
     payment_date: date
 
