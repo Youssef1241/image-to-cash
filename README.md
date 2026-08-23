@@ -1,9 +1,9 @@
 Fakturama Image-to-Data Extraction
 ===================================
 
-### An automated workflow for extracting data from invoice images
+### An automated workflow for extracting data from invoice documents
 
-This project is a workflow for extracting data from invoice images. Starting by extracting the structured data from the unstructured invoice image using Gemini LLM. Then, navigating the Fakturama Windows application to enter the data into the program using the `pywinauto` python module that uses the Microsoft UIA Framework. 
+This project is a workflow for extracting data from invoice documents (PDFs, PNGs, JPEGs, etc.). Starting by extracting the structured data from the unstructured invoice image using Gemini LLM. Then, navigating the Fakturama Windows application to enter the data into the program using the `pywinauto` python module that uses the Microsoft UIA Framework. 
 
 ## Features
 - Create New Order
