@@ -66,5 +66,3 @@ def flag_for_manual_review(relevant_fields: list, extracted_data: dict, reason: 
     with open(file_path, "a", encoding="utf-8") as f:
         f.write(json.dumps(manual_review_item) + "\n")
 
-# get_top_left_quarter(r"C:\Users\yusse\Documents\tjm-task\screenshot.png", r"C:\Users\yusse\Documents\tjm-task\screenshot_top_left.png")
-# print(use_tesseract_ocr(r"C:\Users\yusse\Documents\tjm-task\screenshots\screenshot.png", True))
